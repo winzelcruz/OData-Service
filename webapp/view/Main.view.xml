@@ -1,0 +1,47 @@
+<mvc:View controllerName="sapips.training.odata.controller.Main"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    height="100%"
+	displayBlock="true"
+	xmlns:f="sap.f"
+	xmlns:core="sap.ui.core"
+	xmlns:mdc="sap.ui.mdc"
+	xmlns:mdct="sap.ui.mdc.table">
+    <Page id="page" title="{i18n>title}">
+        <Table items="{
+            path: '/Products',
+            filters: [{
+                path: 'Discontinued',
+                operator: 'EQ',
+                value1: false
+            }],
+            sorter: {
+                path: 'ProductName',
+                descending: false
+            }
+        }">
+            <columns>
+                <Column><Text text="{i18n>titleProduct}"/></Column>
+                <Column><Text text="{i18n>titleSupplierID}"/></Column>
+                <Column><Text text="{i18n>titleUnitPrice}"/></Column>
+            </columns>
+            <items>
+                <ColumnListItem>
+                <cells>
+                    <VBox>
+                        <Label text="{ProductName}" design="Bold"/>
+                        <Text text="{i18n>txtProductID}: {ProductID}"/>
+                    </VBox>
+                    <Text text="{SupplierID}"/>
+                    <VBox>
+                        <Label text="{UnitPrice}" design="Bold"/>
+                        <Text text="{QuantityPerUnit}"/>
+                    </VBox>
+                    <Text text="{UnitPrice}"/>
+                    <Text text="{QuantityPerUnit}"/>
+                </cells>
+                </ColumnListItem>
+            </items>
+        </Table>
+    </Page>
+</mvc:View>
